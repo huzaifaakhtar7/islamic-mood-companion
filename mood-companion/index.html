@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Islamic Mood Companion</title>
+<meta name="description" content="Find an Ayah, a Hadith, and gentle steps for how you feel right now.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="lattice" aria-hidden="true"></div>
+<div class="glow glow--one" aria-hidden="true"></div>
+<div class="glow glow--two" aria-hidden="true"></div>
+
+<header class="app-header">
+  <div class="medallion" aria-hidden="true">
+    <span class="medallion__star medallion__star--a"></span>
+    <span class="medallion__star medallion__star--b"></span>
+    <span class="medallion__ring"></span>
+  </div>
+  <div class="header-content">
+    <div class="crescent">☪</div>
+    <div>
+      <p class="eyebrow">Sukoon &middot; سكون</p>
+      <h1>Islamic Mood Companion</h1>
+      <p class="subtitle">An Ayah &amp; Hadith for however you feel right now</p>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- MOOD SELECTION -->
+  <section id="moodSection" class="card card--arch">
+    <span class="card__ornament" aria-hidden="true">✦</span>
+    <h2 class="section-title">How are you feeling right now?</h2>
+    <p class="section-hint">Choose a mood below to receive guidance drawn from the Qur'an and Sunnah.</p>
+    <div id="moodGrid" class="mood-grid"></div>
+
+    <div class="toolbar">
+      <button class="tool-btn" id="historyBtn" title="View your recent moods, oldest to newest">
+        <span class="tool-btn__icon">🕒</span> Search History <span class="tool-btn__tag">Queue</span>
+      </button>
+      <button class="tool-btn" id="backBtn" title="Return to the previously viewed mood">
+        <span class="tool-btn__icon">⤺</span> Go Back <span class="tool-btn__tag">Stack</span>
+      </button>
+      <button class="tool-btn" id="sortBtn" title="View every mood sorted alphabetically">
+        <span class="tool-btn__icon">🔤</span> Sort Moods <span class="tool-btn__tag">Merge Sort</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- RECOMMENDATION DISPLAY -->
+  <section id="resultSection" class="card card--arch card--result hidden">
+    <span class="card__ornament" aria-hidden="true">✦</span>
+    <button class="close-btn" id="closeResult" aria-label="Close">✕</button>
+    <h2 id="resultMoodName" class="result-mood"></h2>
+
+    <div class="result-block ayah-block">
+      <span class="label"><span class="label__icon">📖</span> Ayah</span>
+      <p id="resultAyah"></p>
+    </div>
+
+    <div class="result-block hadith-block">
+      <span class="label"><span class="label__icon">🕊</span> Hadith</span>
+      <p id="resultHadith"></p>
+    </div>
+
+    <div class="result-block tips-block">
+      <span class="label"><span class="label__icon">💡</span> Gentle Steps</span>
+      <ul id="resultTips"></ul>
+    </div>
+  </section>
+
+  <!-- HISTORY PANEL (Queue) -->
+  <section id="historyPanel" class="card card--arch hidden">
+    <span class="card__ornament" aria-hidden="true">✦</span>
+    <button class="close-btn" id="closeHistory" aria-label="Close">✕</button>
+    <h2 class="section-title">Recently Searched Moods</h2>
+    <p class="section-hint">First in, first out — up to the last six moods you've explored.</p>
+    <div id="queueDisplay" class="chip-row"></div>
+  </section>
+
+  <!-- SORTED PANEL (Merge Sort) -->
+  <section id="sortPanel" class="card card--arch hidden">
+    <span class="card__ornament" aria-hidden="true">✦</span>
+    <button class="close-btn" id="closeSort" aria-label="Close">✕</button>
+    <h2 class="section-title">Moods, Sorted Alphabetically</h2>
+    <p class="section-hint">Every mood in the companion, arranged A → Z.</p>
+    <div id="sortedList" class="chip-row"></div>
+  </section>
+
+</main>
+
+<footer class="app-footer">
+  <span class="footer-ornament" aria-hidden="true">✦ ✧ ✦</span>
+  <p class="footer-arabic">وَبَشِّرِ الصَّابِرِينَ</p>
+  <p class="footer-translation">"And give good tidings to the patient." — Surah Al-Baqarah 2:155</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
